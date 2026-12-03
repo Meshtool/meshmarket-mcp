@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/Meshtool/meshmarket-mcp/discussions
+    about: Ask questions and share ideas in Discussions.
+  - name: Report a security problem
+    url: https://github.com/Meshtool/meshmarket-mcp/blob/main/SECURITY.md
+    about: Please do not file vulnerabilities as public issues. Follow SECURITY.md.
