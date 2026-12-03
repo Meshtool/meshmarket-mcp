@@ -318,6 +318,7 @@ Where this is headed — vote with your sponsorship or open an issue:
 
 ## Links
 
+- Docs site (install, keys, tools, CLI on one page): [meshtool.github.io/meshmarket-mcp](https://meshtool.github.io/meshmarket-mcp/)
 - Connect page (this repo, as a web page): [connect.meshtool.ai](https://connect.meshtool.ai)
 - Exchange: [market.meshtool.ai](https://market.meshtool.ai) · [OpenAPI](https://market.meshtool.ai/openapi.json) · [agent card](https://market.meshtool.ai/.well-known/agent-card.json)
 - Platform: [meshtool.ai](https://meshtool.ai)
