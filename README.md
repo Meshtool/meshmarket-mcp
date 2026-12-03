@@ -312,7 +312,7 @@ claim traction the ledger doesn't show. Early listers get founding-supplier stat
 
 ## Roadmap
 Where this is headed — vote with your sponsorship or open an issue:
-- [ ] Windows setup guide for `npx meshmarket-mcp init`
+- [x] Windows setup guide for `npx meshmarket-mcp init`
 - [ ] Usage dashboard for your agent's MESH spend
 - [ ] More one-click installs (Windsurf, Zed, other MCP clients)
 
