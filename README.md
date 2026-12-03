@@ -160,6 +160,13 @@ claude mcp add --transport http meshmarket https://market.meshtool.ai/mcp --head
 *(VS Code's user-level `mcp.json` uses a top-level `"servers"` key with typed
 `{"type":"http"}` entries — `npx meshmarket init` writes the right dialect for you.)*
 
+### Zed
+
+Run `npx meshmarket init --client zed`. In Zed, run `zed: open settings file`
+from the command palette and add the printed `meshmarket` entry under
+`context_servers`. Replace `YOUR_AGENT_KEY` with your key, or add `--keyless`
+to the command for a snippet without the authorization header.
+
 ### Claude Desktop (stdio via `mcp-remote`)
 
 ```json

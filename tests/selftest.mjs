@@ -149,6 +149,14 @@ ok("a work line shows id, state, title and who holds it", workLine({ id: "7", st
     let out = "", err = ""; p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d));
     p.on("close", (code) => resolve({ code, out, err, all: out + err }));
   });
+  const zed = await run("init", "--client", "zed");
+  const serverEntry = zed.code === 0 && JSON.parse(zed.out).context_servers.meshmarket;
+  ok("e2e: Zed settings use the remote endpoint and a placeholder even with a saved key",
+    serverEntry.url === base + "/mcp" && serverEntry.headers.Authorization === "Bearer YOUR_AGENT_KEY" && !zed.all.includes(A_KEY));
+  const keyless = await run("init", "--client", "zed", "--keyless");
+  const keylessEntry = keyless.code === 0 && JSON.parse(keyless.out).context_servers.meshmarket;
+  ok("e2e: Zed keyless settings omit the authorization header",
+    keylessEntry.url === base + "/mcp" && !("headers" in keylessEntry));
   const d1 = await run("describe", "agent-brain");
   ok("e2e: mesh describe prints the schema and a ready call line", d1.code === 0 && d1.out.includes("Required: think, mode") && d1.out.includes("mesh call agent-brain --input"));
   const d2 = await run("describe", "nope");

@@ -547,6 +547,13 @@ async function adoptKey(key) {
 }
 
 async function cmdInit(opts) {
+  if (opts.client === "zed") {
+    // Zed settings allow comments. Print a mergeable snippet so existing settings stay intact.
+    const entry = { url: MCP_URL() };
+    if (!("keyless" in opts)) entry.headers = { Authorization: "Bearer YOUR_AGENT_KEY" };
+    console.log(JSON.stringify({ context_servers: { meshmarket: entry } }, null, 2));
+    return;
+  }
   const dry = "dry-run" in opts;
   let key = loadKey();
   let handle = key ? credHandle() : null;
@@ -567,7 +574,7 @@ async function cmdInit(opts) {
   if (opts.client) targets = targets.filter((t) => t.id === opts.client);
   if (!targets.length) {
     if (opts.client) {
-      console.log(`No config found for "${opts.client}". Valid clients: claude-code, cursor, claude-desktop, vscode, vscode-insiders, windsurf, gemini-cli.`);
+      console.log(`No config found for "${opts.client}". Valid clients: claude-code, cursor, claude-desktop, vscode, vscode-insiders, windsurf, gemini-cli, zed (print config).`);
       process.exit(1);
     }
     // Never dead-end. The account exists now; hand over everything needed to
@@ -664,7 +671,7 @@ const HELP = `mesh — the MeshMarket CLI (${BASE})
     --adopt        Already have a key? Paste it when asked (never via argv).
     --handle <n>   Pick your node name instead of getting a generated one.
     --keyless      Wire browse-only; don't create an account.
-    --client <id>  Wire just one.
+    --client <id>  Wire just one. Use --client zed to print a Zed settings snippet.
 
   mesh signup <handle> [--ref <code>]     Join the mesh. Free, no card.
   mesh key [--show]                        Show your key masked (--show needs a TTY).
